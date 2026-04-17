@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Baroque Virtual Museum — AIU Pharmacy LAN114</title>
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #9b1a1a;
+      --red2:   #c0392b;
+      --dark:   #1a0f0f;
+      --cream:  #faf6f0;
+      --warm:   #f2ebe0;
+      --paper:  #e8dfd0;
+      --text:   #2c1f1f;
+      --muted:  #7a6060;
+      --gold:   #b8860b;
+      --light:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--warm); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ===== HERO ===== */
+    header {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(26,15,15,0.6) 0%, rgba(26,15,15,0.85) 100%),
+        url('images/hero-bg.jpg') center/cover no-repeat;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+
+    .hero-inner { position: relative; z-index: 2; padding: 2rem; }
+
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: var(--cream);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    header h1 em { color: #d4a0a0; font-style: italic; }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(250,246,240,0.7);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      font-style: italic;
+    }
+
+    .hero-years {
+      font-size: 0.8rem;
+      color: var(--red2);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    .enter-btn {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      padding: 14px 42px;
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .enter-btn:hover { background: var(--red2); }
+
+    .scroll-line {
+      position: absolute;
+      bottom: 140px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(250,246,240,0.5);
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      animation: drift 2s ease-in-out infinite;
+      z-index: 3;
+    }
+    .scroll-line::after {
+      content: '';
+      width: 1px;
+      height: 35px;
+      background: linear-gradient(to bottom, rgba(250,246,240,0.5), transparent);
+    }
+    @keyframes drift { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      border-bottom: 3px solid var(--red);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 58px;
+    }
+
+    .nav-logo {
+      color: var(--cream);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      font-style: italic;
+    }
+    .nav-logo span { color: var(--red2); font-style: normal; }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(250,246,240,0.6);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red2); }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      margin-bottom: 1.2rem;
+    }
+
+    h2.sec-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--dark);
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 0.8rem;
+    }
+
+    .redline {
+      width: 50px;
+      height: 3px;
+      background: var(--red);
+      margin: 1.5rem 0 3rem;
+    }
+
+    /* ===== OVERVIEW ===== */
+    #overview { background: var(--cream); }
+
+    .overview-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .overview-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+    .overview-text p strong { color: var(--dark); }
+
+    .pullquote {
+      border-left: 4px solid var(--red);
+      padding: 1.2rem 1.8rem;
+      margin: 2rem 0;
+      background: var(--warm);
+    }
+    .pullquote blockquote { color: var(--dark); font-style: italic; font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .pullquote cite { color: var(--red); font-size: 0.82rem; letter-spacing: 1px; }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .char-tile {
+      background: var(--warm);
+      border-top: 3px solid var(--red);
+      padding: 1.3rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .char-tile:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(155,26,26,0.12); }
+    .char-tile h4 { color: var(--red); font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .char-tile p { color: var(--muted); font-size: 0.88rem; }
+
+    /* ===== STATS ===== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--dark);
+      margin: 3rem 0 0;
+    }
+    .stat {
+      padding: 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat:last-child { border: none; }
+    .stat-n { font-size: 2.8rem; color: var(--red2); font-weight: 300; display: block; }
+    .stat-l { font-size: 0.68rem; color: rgba(250,246,240,0.5); letter-spacing: 3px; text-transform: uppercase; }
+
+    /* ===== TIMELINE ===== */
+    #timeline { background: var(--dark); }
+    #timeline h2.sec-title { color: var(--cream); }
+
+    .horiz-timeline {
+      position: relative;
+      margin-top: 2rem;
+      padding-bottom: 2rem;
+    }
+    .horiz-timeline::before {
+      content: '';
+      position: absolute;
+      top: 18px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--red), transparent);
+    }
+
+    .tl-items {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tl-item {
+      padding-top: 3rem;
+      position: relative;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 0;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid var(--dark);
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.3);
+    }
+
+    .tl-year { color: var(--red2); font-size: 0.78rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .tl-title { color: var(--cream); font-size: 0.95rem; margin-bottom: 0.4rem; font-style: italic; }
+    .tl-desc { color: rgba(250,246,240,0.5); font-size: 0.83rem; }
+
+    /* ===== ART GALLERY ===== */
+    #art { background: var(--warm); }
+
+    .artist-block {
+      margin-bottom: 5rem;
+      border-bottom: 1px solid var(--paper);
+      padding-bottom: 4rem;
+    }
+    .artist-block:last-child { border: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .artist-header {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+      align-items: start;
+    }
+
+    .artist-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+    .artist-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.5s;
+      filter: contrast(1.05) saturate(0.9);
+    }
+    .artist-img-wrap:hover img { transform: scale(1.04); }
+    .artist-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .artist-img-wrap:hover::after { border-color: var(--red); }
+
+    .artist-meta { padding-top: 0.5rem; }
+    .artist-dates { color: var(--red); font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .artist-meta h3 { font-size: 2.2rem; font-weight: 400; font-style: italic; color: var(--dark); margin-bottom: 1rem; }
+    .artist-meta p { color: var(--muted); font-size: 0.98rem; max-width: 600px; }
+
+    .artwork-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .art-card {
+      background: white;
+      box-shadow: 0 2px 12px rgba(26,15,15,0.08);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .art-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(155,26,26,0.15); }
+
+    .art-card-img {
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+    .art-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .art-card:hover .art-card-img img { transform: scale(1.06); }
+
+    .art-card-info { padding: 1rem 1.2rem 1.2rem; }
+    .art-card-info h5 { color: var(--dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .art-card-info span { color: var(--red); font-size: 0.75rem; letter-spacing: 1px; }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,15,15,0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-wrap {
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      background: white;
+      overflow: hidden;
+    }
+    .lb-img { width: 100%; max-height: 80vh; object-fit: contain; display: block; }
+    .lb-info { padding: 2.5rem 2rem; background: var(--dark); display: flex; flex-direction: column; justify-content: center; }
+    .lb-info h3 { color: var(--cream); font-size: 1.4rem; font-weight: 400; font-style: italic; margin-bottom: 0.5rem; }
+    .lb-artist { color: var(--red2); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 1.2rem; }
+    .lb-info p { color: rgba(250,246,240,0.6); font-size: 0.88rem; }
+    .lb-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: var(--red); border: none;
+      color: white; width: 38px; height: 38px;
+      cursor: pointer; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lb-close:hover { background: var(--red2); }
+
+    /* ===== MUSIC HALL ===== */
+    #music { background: var(--cream); }
+
+    .music-intro {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 3.5rem;
+      font-style: italic;
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .music-card {
+      background: white;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 2px 10px rgba(26,15,15,0.06);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .music-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(155,26,26,0.12); }
+
+    .music-portrait {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+    .music-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(30%) contrast(1.1);
+      transition: transform 0.5s;
+    }
+    .music-card:hover .music-portrait img { transform: scale(1.05); }
+
+    .music-body { padding: 1.5rem; }
+    .music-dates { color: var(--red); font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .music-body h3 { color: var(--dark); font-size: 1.25rem; font-weight: 400; font-style: italic; margin-bottom: 0.8rem; }
+    .music-body p { color: var(--muted); font-size: 0.86rem; margin-bottom: 1.2rem; }
+
+    .comp-list { border-top: 1px solid var(--paper); padding-top: 1rem; }
+    .comp-list h5 { color: var(--red); font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.7rem; }
+    .comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--warm);
+      font-size: 0.84rem;
+    }
+    .comp-row:last-child { border: none; }
+    .comp-name { color: var(--dark); }
+    .comp-yr { color: var(--muted); font-size: 0.76rem; }
+
+    .yt-player {
+      margin-top: 1.2rem;
+    }
+    .yt-label {
+      color: var(--red);
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .yt-player iframe {
+      width: 100%;
+      height: 110px;
+      border: 1px solid var(--paper);
+    }
+
+    /* ===== FIGURES ===== */
+    #figures { background: var(--dark); }
+    #figures h2.sec-title { color: var(--cream); }
+
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .fig-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-top: 3px solid var(--red);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .fig-card:hover { background: rgba(155,26,26,0.1); transform: translateY(-3px); }
+    .fig-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .fig-card h4 { color: var(--cream); font-size: 1rem; font-weight: 400; margin-bottom: 0.3rem; }
+    .fig-role { color: var(--red2); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .fig-card p { color: rgba(250,246,240,0.5); font-size: 0.84rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--warm);
+      border-top: 3px solid var(--red);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .footer-logo { font-size: 1.6rem; font-style: italic; color: var(--dark); margin-bottom: 0.5rem; }
+    .footer-logo span { color: var(--red); }
+    .footer-course { color: var(--muted); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 3rem; }
+
+    .student-card {
+      display: inline-block;
+      background: var(--dark);
+      padding: 2rem 4rem;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid var(--red);
+    }
+    .student-label { color: rgba(250,246,240,0.4); font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .student-name { color: var(--cream); font-size: 1.3rem; font-style: italic; margin-bottom: 0.4rem; }
+    .student-id { color: var(--red2); font-size: 0.85rem; letter-spacing: 3px; }
+
+    .footer-copy { color: var(--muted); font-size: 0.75rem; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .overview-layout, .artist-header { grid-template-columns: 1fr; }
+      .tl-items { grid-template-columns: 1fr 1fr; }
+      .artwork-row { grid-template-columns: 1fr 1fr; }
+      .lightbox-wrap { grid-template-columns: 1fr; }
+      .lb-info { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .artwork-row { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .char-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== FADE IN ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header id="home">
+  <div class="hero-inner">
+    <div class="badge">AIU Pharmacy · LAN114 · Virtual Museum</div>
+    <h1>The <em>Baroque</em><br>Virtual Museum</h1>
+    <p class="hero-sub">Drama, Light & Shadow — Where Art Becomes Emotion</p>
+    <p class="hero-years">c. 1600 — 1750</p>
+    <a href="#overview" class="enter-btn">Enter the Museum</a>
+  </div>
+  <div class="scroll-line">Scroll</div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">The <span>Baroque</span> Museum</a>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#art">Art Gallery</a></li>
+      <li><a href="#music">Music Hall</a></li>
+      <li><a href="#figures">Figures</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="container">
+    <div class="section-tag reveal">Gallery I</div>
+    <h2 class="sec-title reveal">The Baroque Period</h2>
+    <div class="redline reveal"></div>
+
+    <div class="overview-layout">
+      <div class="reveal">
+        <p>
+          The <strong>Baroque</strong> (c. 1600–1750) was one of the most dynamic and expressive periods in Western cultural history. Emerging in Italy and spreading rapidly across Europe, it was a reaction both to the serene harmony of the Renaissance and to the austerity of the Protestant Reformation.
+        </p>
+        <p>
+          In the visual arts, Baroque painters deployed <strong>chiaroscuro</strong> — extreme contrasts of light and darkness — to create theatrical, emotionally charged compositions. Caravaggio revolutionised painting overnight; Rembrandt elevated the soul of his subjects; Vermeer captured light as no one before him.
+        </p>
+        <p>
+          In music, the era saw the birth of opera, the development of tonality, and complex polyphonic structures. Bach synthesised all forms into an architecture of almost mathematical perfection. Vivaldi's concertos sparkled with Mediterranean brilliance. Handel conquered London with his choral epics.
+        </p>
+        <div class="pullquote">
+          <blockquote>"The aim and final end of all music should be none other than the glory of God and the refreshment of the soul."</blockquote>
+          <cite>— Johann Sebastian Bach</cite>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-size:1.1rem; font-style:italic; color:var(--dark); margin-bottom:1.5rem;">Key Characteristics</h3>
+        <div class="char-grid">
+          <div class="char-tile">
+            <h4>Chiaroscuro</h4>
+            <p>Dramatic contrast of light and shadow to model form and emotion.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Grandeur</h4>
+            <p>Large-scale compositions that overwhelm and awe the viewer or listener.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Emotionalism</h4>
+            <p>Art designed to move, astonish, and produce visceral emotional response.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Tenebrism</h4>
+            <p>Extreme darkness broken by intense, focused illumination of key figures.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Polyphony</h4>
+            <p>Complex interweaving of multiple musical voices in intricate counterpoint.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Ornamentation</h4>
+            <p>Rich decorative detail in both visual composition and musical phrasing.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Counter-Reformation</h4>
+            <p>Catholic Church used magnificent art to reassert its power and devotion.</p>
+          </div>
+          <div class="char-tile">
+            <h4>Birth of Opera</h4>
+            <p>Monteverdi's <em>L'Orfeo</em> (1607) created the operatic form that would last centuries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-strip reveal">
+      <div class="stat"><span class="stat-n">150+</span><span class="stat-l">Years of Influence</span></div>
+      <div class="stat"><span class="stat-n">5</span><span class="stat-l">Master Painters</span></div>
+      <div class="stat"><span class="stat-n">5</span><span class="stat-l">Master Composers</span></div>
+      <div class="stat"><span class="stat-n">15+</span><span class="stat-l">Iconic Works</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-tag reveal" style="background:var(--red2);">Gallery II</div>
+    <h2 class="sec-title reveal">Historical Timeline</h2>
+    <div class="redline reveal"></div>
+
+    <div class="horiz-timeline reveal">
+      <div class="tl-items">
+        <div class="tl-item">
+          <div class="tl-year">c. 1600</div>
+          <div class="tl-title">Caravaggio Ignites a Revolution</div>
+          <div class="tl-desc">His radical tenebrism and street-level realism shock Rome and overturn Renaissance idealism.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1607</div>
+          <div class="tl-title">Opera is Born</div>
+          <div class="tl-desc">Monteverdi's <em>L'Orfeo</em> premieres in Mantua — the first fully realised opera in history.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1632</div>
+          <div class="tl-title">The Night Watch</div>
+          <div class="tl-desc">Rembrandt completes his revolutionary group portrait, transforming the genre with light and psychology.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1678</div>
+          <div class="tl-title">Vivaldi Born in Venice</div>
+          <div class="tl-desc">The "Red Priest" would become the most performed composer of the era with his dazzling concertos.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1685</div>
+          <div class="tl-title">Bach & Handel Born</div>
+          <div class="tl-desc">Both masters born the same year — Bach in Eisenach, Handel in Halle — destined to crown the Baroque era.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1723</div>
+          <div class="tl-title">Bach at St. Thomas, Leipzig</div>
+          <div class="tl-desc">Bach is appointed Cantor — the most productive period of his life, yielding cantatas, passions, and the Mass in B Minor.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1741</div>
+          <div class="tl-title">Handel's Messiah</div>
+          <div class="tl-desc">Composed in just 24 days, the <em>Messiah</em> premieres in Dublin to rapturous acclaim — an enduring masterpiece.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">c. 1750</div>
+          <div class="tl-title">End of the Baroque</div>
+          <div class="tl-desc">Bach's death marks the close of the era. The Classical period with Haydn and Mozart begins to emerge.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ART GALLERY ===== -->
+<section id="art">
+  <div class="container">
+    <div class="section-tag reveal">Gallery III</div>
+    <h2 class="sec-title reveal">The Art Gallery</h2>
+    <div class="redline reveal"></div>
+
+    <!-- CARAVAGGIO -->
+    <div class="artist-block reveal">
+      <div class="artist-header">
+        <div class="artist-img-wrap">
+          <img src="images/portrait-caravaggio.jpg" alt="Caravaggio" loading="lazy" />
+        </div>
+        <div class="artist-meta">
+          <div class="artist-dates">1571 – 1610 · Milan & Rome, Italy</div>
+          <h3>Michelangelo Merisi da Caravaggio</h3>
+          <p>The most radical and influential painter of his generation, Caravaggio invented <em>tenebrism</em> — painting figures that emerge violently from near-total darkness. His biblical scenes were set with real, dirty-faced peasants rather than idealised saints, scandalising patrons and revolutionising art simultaneously. Tragically, he died at 38, yet his shadow falls over every painter who followed.</p>
+        </div>
+      </div>
+      <div class="artwork-row">
+        <div class="art-card" onclick="openLB('images/art-calling-matthew.jpg','The Calling of Saint Matthew','Caravaggio','1599–1600. Oil on canvas. 322 × 340 cm. Contarelli Chapel, San Luigi dei Francesi, Rome. A shaft of divine light cuts through tavern darkness; Christ summons the tax collector Matthew. The most dramatic use of light in Western painting.')">
+          <div class="art-card-img"><img src="images/art-calling-matthew.jpg" alt="Calling of Saint Matthew" loading="lazy" /></div>
+          <div class="art-card-info"><h5>The Calling of Saint Matthew</h5><span>1599–1600</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/art-judith.jpg','Judith Beheading Holofernes','Caravaggio','c. 1598–1599. Oil on canvas. 145 × 195 cm. Galleria Nazionale d\'Arte Antica, Rome. One of the most powerful and disturbing images in Western art — Judith\'s calm determination contrasts with the grim violence of her act.')">
+          <div class="art-card-img"><img src="images/art-judith.jpg" alt="Judith Beheading Holofernes" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Judith Beheading Holofernes</h5><span>c. 1598–1599</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/art-supper-emmaus.jpg','Narcissus','Caravaggio','c. 1594–1596. Oil on canvas. 110 × 92 cm. Galleria Nazionale d\'Arte Antica, Rome. Caravaggio\'s first known mythological subject — the youth transfixed by his own reflection, rendered with extraordinary intimacy and psychological depth.')">
+          <div class="art-card-img"><img src="images/art-supper-emmaus.jpg" alt="Narcissus" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Narcissus</h5><span>c. 1594–1596</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REMBRANDT -->
+    <div class="artist-block reveal">
+      <div class="artist-header">
+        <div class="artist-img-wrap">
+          <img src="images/portrait-rembrandt.jpg" alt="Rembrandt" loading="lazy" />
+        </div>
+        <div class="artist-meta">
+          <div class="artist-dates">1606 – 1669 · Leiden & Amsterdam, Netherlands</div>
+          <h3>Rembrandt Harmenszoon van Rijn</h3>
+          <p>The greatest painter of the Dutch Golden Age and one of the supreme masters of European art. Rembrandt's extraordinary command of light and his penetrating psychological insight transformed portraiture, biblical narrative, and the self-portrait. He left behind nearly one hundred self-portraits, an unprecedented visual autobiography tracing his whole life from young success to old age.</p>
+        </div>
+      </div>
+      <div class="artwork-row">
+        <div class="art-card" onclick="openLB('images/art-night-watch.jpg','The Night Watch','Rembrandt','1642. Oil on canvas. 363 × 437 cm. Rijksmuseum, Amsterdam. The most celebrated painting in the Netherlands — a monumental militia company portrait bathed in theatrical light, full of action, texture, and psychological complexity.')">
+          <div class="art-card-img"><img src="images/art-night-watch.jpg" alt="The Night Watch" loading="lazy" /></div>
+          <div class="art-card-info"><h5>The Night Watch</h5><span>1642</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/art-rembrandt-self.jpg','Self-Portrait','Rembrandt','c. 1665–1669. Oil on canvas. 114 × 94 cm. Kenwood House, London. Among his last and greatest self-portraits, painted in his final years of poverty and isolation — a face of extraordinary dignity and searching introspection.')">
+          <div class="art-card-img"><img src="images/art-rembrandt-self.jpg" alt="Rembrandt Self-Portrait" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Self-Portrait with Two Circles</h5><span>c. 1665–1669</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/art-anatomy.jpg','The Anatomy Lesson of Dr. Nicolaes Tulp','Rembrandt','1632. Oil on canvas. 170 × 217 cm. Mauritshuis, The Hague. Rembrandt\'s first major Amsterdam commission, depicting a public dissection with unprecedented realism and dramatic concentration.')">
+          <div class="art-card-img"><img src="images/art-anatomy.jpg" alt="Anatomy Lesson" loading="lazy" /></div>
+          <div class="art-card-info"><h5>The Anatomy Lesson</h5><span>1632</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERMEER -->
+    <div class="artist-block reveal">
+      <div class="artist-header">
+        <div class="artist-img-wrap">
+          <img src="images/portrait-vermeer.jpg" alt="Vermeer" loading="lazy" />
+        </div>
+        <div class="artist-meta">
+          <div class="artist-dates">1632 – 1675 · Delft, Netherlands</div>
+          <h3>Johannes Vermeer</h3>
+          <p>The master of light and domestic tranquillity — Vermeer produced fewer than 45 known paintings yet is considered among the very greatest painters who ever lived. Working in Delft his entire life, he depicted quiet interiors suffused with the cool, pellucid light from a north-facing window. His <em>Girl with a Pearl Earring</em> — often called "the Mona Lisa of the North" — is one of the most beloved images in art history.</p>
+        </div>
+      </div>
+      <div class="artwork-row">
+        <div class="art-card" onclick="openLB('images/art-pearl-earring.jpg','Girl with a Pearl Earring','Johannes Vermeer','c. 1665. Oil on canvas. 44 × 39 cm. Mauritshuis, The Hague. Often called the Mona Lisa of the North. Not a portrait but a tronie — a study of expression — remarkable for its luminosity and the subject\'s direct, arresting gaze.')">
+          <div class="art-card-img"><img src="images/art-pearl-earring.jpg" alt="Girl with a Pearl Earring" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Girl with a Pearl Earring</h5><span>c. 1665</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/art-milkmaid.jpg','The Milkmaid','Johannes Vermeer','c. 1657–1658. Oil on canvas. 45 × 41 cm. Rijksmuseum, Amsterdam. A masterpiece of quiet concentration — the humble act of pouring milk is elevated to a meditation on light, texture, and everyday dignity. One of the most beloved genre scenes in Western art.')">
+          <div class="art-card-img"><img src="images/art-milkmaid.jpg" alt="The Milkmaid" loading="lazy" /></div>
+          <div class="art-card-info"><h5>The Milkmaid</h5><span>c. 1657–1658</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/portrait-vermeer.jpg','The Art of Painting','Johannes Vermeer','c. 1666–1668. Oil on canvas. 130 × 110 cm. Kunsthistorisches Museum, Vienna. Vermeer\'s most ambitious and allegorical work — believed to be a meditation on the nature and dignity of the art of painting itself.')">
+          <div class="art-card-img"><img src="images/portrait-vermeer.jpg" alt="Art of Painting" loading="lazy" /></div>
+          <div class="art-card-info"><h5>The Art of Painting</h5><span>c. 1666–1668</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VELÁZQUEZ -->
+    <div class="artist-block reveal">
+      <div class="artist-header">
+        <div class="artist-img-wrap">
+          <img src="images/portrait-velazquez.jpg" alt="Velázquez - Las Meninas" loading="lazy" />
+        </div>
+        <div class="artist-meta">
+          <div class="artist-dates">1599 – 1660 · Seville & Madrid, Spain</div>
+          <h3>Diego Velázquez</h3>
+          <p>Court painter to King Philip IV of Spain and the supreme master of Spanish Baroque painting. Velázquez combined magnificent technical virtuosity with a probing, unsentimental psychological realism. His masterpiece <em>Las Meninas</em> is one of the most studied and discussed paintings in history — a complex meditation on art, viewership, and royal power that influenced Picasso, Dali, and Francis Bacon.</p>
+        </div>
+      </div>
+      <div class="artwork-row">
+        <div class="art-card" onclick="openLB('images/art-las-meninas.jpg','Las Meninas','Diego Velázquez','1656. Oil on canvas. 318 × 276 cm. Museo del Prado, Madrid. Perhaps the most complex and debated painting in Western art. The painter is in the scene; the royal couple appear as reflections; the viewer\'s position is questioned. A painting about painting itself.')">
+          <div class="art-card-img"><img src="images/art-las-meninas.jpg" alt="Las Meninas" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Las Meninas</h5><span>1656</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/art-three-graces.jpg','Samson and Delilah','Peter Paul Rubens','c. 1609–1610. Oil on panel. 185 × 205 cm. National Gallery, London. Rubens at his most dramatically powerful — the moment of Samson\'s betrayal, charged with tension, physical presence, and psychological intensity.')">
+          <div class="art-card-img"><img src="images/art-three-graces.jpg" alt="Samson and Delilah - Rubens" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Samson and Delilah — Rubens</h5><span>c. 1609–1610</span></div>
+        </div>
+        <div class="art-card" onclick="openLB('images/portrait-rubens.jpg','Self-Portrait','Peter Paul Rubens','c. 1638–1639. Oil on canvas. 109 × 85 cm. Kunsthistorisches Museum, Vienna. Rubens near the end of his life — supremely self-assured, elegant, a diplomat and courtier as much as an artist, projecting authority and refinement.')">
+          <div class="art-card-img"><img src="images/portrait-rubens.jpg" alt="Rubens Self-Portrait" loading="lazy" /></div>
+          <div class="art-card-info"><h5>Rubens — Self-Portrait</h5><span>c. 1638–1639</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <div class="lightbox-wrap" onclick="event.stopPropagation()">
+    <img class="lb-img" id="lbImg" src="" alt="" />
+    <div class="lb-info">
+      <h3 id="lbTitle"></h3>
+      <div class="lb-artist" id="lbArtist"></div>
+      <p id="lbDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MUSIC HALL ===== -->
+<section id="music">
+  <div class="container">
+    <div class="section-tag reveal">Gallery IV</div>
+    <h2 class="sec-title reveal">The Music Hall</h2>
+    <div class="redline reveal"></div>
+
+    <p class="music-intro reveal">
+      Baroque music is defined by its emotional intensity, ornamental richness, and architectural complexity. From the birth of opera to the summit of polyphonic counterpoint, the era produced music of unparalleled depth and grandeur.
+    </p>
+
+    <div class="music-grid">
+
+      <!-- BACH -->
+      <div class="music-card reveal">
+        <div class="music-portrait"><img src="images/musician-bach.jpg" alt="J.S. Bach" loading="lazy" /></div>
+        <div class="music-body">
+          <div class="music-dates">1685 – 1750 · Eisenach, Germany</div>
+          <h3>Johann Sebastian Bach</h3>
+          <p>The supreme master of Baroque counterpoint — perhaps the greatest composer in Western music history. Bach synthesised every musical form of his era into works of mathematical perfection and profound spiritual depth. His output was staggering: over 1,000 works across every genre.</p>
+          <div class="comp-list">
+            <h5>Major Works</h5>
+            <div class="comp-row"><span class="comp-name">Mass in B Minor</span><span class="comp-yr">c. 1749</span></div>
+            <div class="comp-row"><span class="comp-name">Brandenburg Concertos</span><span class="comp-yr">1721</span></div>
+            <div class="comp-row"><span class="comp-name">The Well-Tempered Clavier</span><span class="comp-yr">1722</span></div>
+            <div class="comp-row"><span class="comp-name">St. Matthew Passion</span><span class="comp-yr">1727</span></div>
+          </div>
+          <div class="yt-player">
+            <div class="yt-label">▶ Listen — Brandenburg Concerto No. 3</div>
+            <iframe src="https://www.youtube-nocookie.com/embed/pDtjLMDXC0s?rel=0" title="Bach Brandenburg Concerto No 3" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- HANDEL -->
+      <div class="music-card reveal">
+        <div class="music-portrait"><img src="images/musician-handel.jpg" alt="Handel" loading="lazy" /></div>
+        <div class="music-body">
+          <div class="music-dates">1685 – 1759 · Halle, Germany / London</div>
+          <h3>George Frideric Handel</h3>
+          <p>The great internationalist of Baroque music — born in Germany, trained in Italy, triumphant in England. Handel dominated the London musical scene for decades with his Italian operas and English oratorios. His <em>Messiah</em> contains the most famous chorus in all of Western music: the Hallelujah.</p>
+          <div class="comp-list">
+            <h5>Major Works</h5>
+            <div class="comp-row"><span class="comp-name">Messiah (oratorio)</span><span class="comp-yr">1741</span></div>
+            <div class="comp-row"><span class="comp-name">Water Music</span><span class="comp-yr">1717</span></div>
+            <div class="comp-row"><span class="comp-name">Music for the Royal Fireworks</span><span class="comp-yr">1749</span></div>
+            <div class="comp-row"><span class="comp-name">Giulio Cesare (opera)</span><span class="comp-yr">1724</span></div>
+          </div>
+          <div class="yt-player">
+            <div class="yt-label">▶ Listen — Messiah: Hallelujah Chorus</div>
+            <iframe src="https://www.youtube-nocookie.com/embed/SxEt1wEkjpE?rel=0" title="Handel Messiah Hallelujah" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIVALDI -->
+      <div class="music-card reveal">
+        <div class="music-portrait"><img src="images/musician-vivaldi.jpg" alt="Vivaldi" loading="lazy" /></div>
+        <div class="music-body">
+          <div class="music-dates">1678 – 1741 · Venice, Italy</div>
+          <h3>Antonio Vivaldi</h3>
+          <p>The "Red Priest" of Venice — so nicknamed for his red hair — was among the most prolific and innovative composers of his era. His <em>The Four Seasons</em> are among the most recognisable works in all of Western music. He perfected the solo concerto form, composing over 500 concertos for virtually every instrument known to him.</p>
+          <div class="comp-list">
+            <h5>Major Works</h5>
+            <div class="comp-row"><span class="comp-name">The Four Seasons</span><span class="comp-yr">1723</span></div>
+            <div class="comp-row"><span class="comp-name">Gloria in D major</span><span class="comp-yr">c. 1715</span></div>
+            <div class="comp-row"><span class="comp-name">L'estro armonico</span><span class="comp-yr">1711</span></div>
+            <div class="comp-row"><span class="comp-name">Orlando furioso (opera)</span><span class="comp-yr">1727</span></div>
+          </div>
+          <div class="yt-player">
+            <div class="yt-label">▶ Listen — The Four Seasons: Spring</div>
+            <iframe src="https://www.youtube-nocookie.com/embed/GRxofEmo3HA?rel=0" title="Vivaldi Four Seasons Spring" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- PURCELL -->
+      <div class="music-card reveal">
+        <div class="music-portrait"><img src="images/musician-purcell.jpg" alt="Henry Purcell" loading="lazy" /></div>
+        <div class="music-body">
+          <div class="music-dates">1659 – 1695 · London, England</div>
+          <h3>Henry Purcell</h3>
+          <p>The greatest English composer before the 20th century, Purcell combined the French, Italian, and native English traditions into a uniquely expressive style. His opera <em>Dido and Aeneas</em> — particularly the haunting <em>Dido's Lament</em> — is one of the most moving pieces in all of Baroque music. He died at just 36.</p>
+          <div class="comp-list">
+            <h5>Major Works</h5>
+            <div class="comp-row"><span class="comp-name">Dido and Aeneas</span><span class="comp-yr">1689</span></div>
+            <div class="comp-row"><span class="comp-name">The Fairy Queen</span><span class="comp-yr">1692</span></div>
+            <div class="comp-row"><span class="comp-name">Ode for St Cecilia's Day</span><span class="comp-yr">1692</span></div>
+            <div class="comp-row"><span class="comp-name">Chacony in G minor</span><span class="comp-yr">c. 1680</span></div>
+          </div>
+          <div class="yt-player">
+            <div class="yt-label">▶ Listen — Dido's Lament</div>
+            <iframe src="https://www.youtube-nocookie.com/embed/i8iJkC7bBqU?rel=0" title="Purcell Dido's Lament" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORELLI -->
+      <div class="music-card reveal">
+        <div class="music-portrait"><img src="images/musician-corelli.jpg" alt="Arcangelo Corelli" loading="lazy" /></div>
+        <div class="music-body">
+          <div class="music-dates">1653 – 1713 · Fusignano, Italy</div>
+          <h3>Arcangelo Corelli</h3>
+          <p>The father of the Baroque concerto grosso and one of the most influential violin composers and performers of his time. Corelli's elegant, disciplined style set the standard for string writing throughout Europe. His <em>Christmas Concerto</em> is one of the most beloved works of the entire Baroque period.</p>
+          <div class="comp-list">
+            <h5>Major Works</h5>
+            <div class="comp-row"><span class="comp-name">Concerti Grossi Op. 6</span><span class="comp-yr">1714</span></div>
+            <div class="comp-row"><span class="comp-name">Christmas Concerto (Op.6 No.8)</span><span class="comp-yr">c. 1690</span></div>
+            <div class="comp-row"><span class="comp-name">Violin Sonatas Op. 5</span><span class="comp-yr">1700</span></div>
+            <div class="comp-row"><span class="comp-name">Trio Sonatas Op. 1</span><span class="comp-yr">1681</span></div>
+          </div>
+          <div class="yt-player">
+            <div class="yt-label">▶ Listen — Christmas Concerto</div>
+            <iframe src="https://www.youtube-nocookie.com/embed/WZsVf7QHgk0?rel=0" title="Corelli Christmas Concerto" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FIGURES ===== -->
+<section id="figures">
+  <div class="container">
+    <div class="section-tag reveal" style="background:var(--red2);">Gallery V</div>
+    <h2 class="sec-title reveal">Significant Figures of the Baroque Era</h2>
+    <div class="redline reveal"></div>
+
+    <div class="fig-grid">
+      <div class="fig-card reveal">
+        <div class="fig-icon">⛪</div>
+        <h4>Pope Urban VIII</h4>
+        <div class="fig-role">Grand Patron</div>
+        <p>Commissioned Bernini's magnificent Baldachin in St. Peter's and shaped the Baroque aesthetic of the Roman Catholic Church.</p>
+      </div>
+      <div class="fig-card reveal">
+        <div class="fig-icon">👑</div>
+        <h4>Louis XIV of France</h4>
+        <div class="fig-role">The Sun King</div>
+        <p>The Palace of Versailles — built for Louis — became the supreme symbol of Baroque grandeur and influenced all European courts.</p>
+      </div>
+      <div class="fig-card reveal">
+        <div class="fig-icon">🎭</div>
+        <h4>Gian Lorenzo Bernini</h4>
+        <div class="fig-role">Sculptor & Architect</div>
+        <p>The dominant sculptor of the Baroque — his <em>Ecstasy of Saint Teresa</em> and the colonnade of St. Peter's Square defined an era.</p>
+      </div>
+      <div class="fig-card reveal">
+        <div class="fig-icon">🔬</div>
+        <h4>René Descartes</h4>
+        <div class="fig-role">Philosopher & Scientist</div>
+        <p>"I think, therefore I am." Descartes' rationalist philosophy ran parallel to the Baroque's fascination with the nature of appearance and reality.</p>
+      </div>
+      <div class="fig-card reveal">
+        <div class="fig-icon">📜</div>
+        <h4>John Milton</h4>
+        <div class="fig-role">Baroque Poet</div>
+        <p>Author of <em>Paradise Lost</em> — the supreme literary work of the Baroque era, matching its visual art in grandeur and dramatic scope.</p>
+      </div>
+      <div class="fig-card reveal">
+        <div class="fig-icon">🌟</div>
+        <h4>Galileo Galilei</h4>
+        <div class="fig-role">Astronomer & Scientist</div>
+        <p>The Baroque's defining tension between Church authority and empirical science was personified by Galileo's trial for supporting heliocentrism.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">The <span>Baroque</span> Virtual Museum</div>
+  <div class="footer-course">AIU Pharmacy · LAN114 · Academic Year 2025–2026</div>
+
+  <div class="student-card">
+    <div class="student-label">Museum Created By</div>
+    <div class="student-name">Yassin Sobhi Ramdan Hussien Shawesh</div>
+    <div class="student-id">Student ID: 25100948</div>
+  </div>
+
+  <div class="footer-copy">
+    All artwork images are in the public domain via Wikimedia Commons. Created for educational purposes. · AIU LAN114
+  </div>
+</footer>
+
+<script>
+  // LIGHTBOX
+  function openLB(src, title, artist, desc) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbTitle').textContent = title;
+    document.getElementById('lbArtist').textContent = artist;
+    document.getElementById('lbDesc').textContent = desc;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lb-close')) {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB({ target: document.getElementById('lightbox') }); });
+
+  // SCROLL REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // NAV HIGHLIGHT
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    links.forEach(l => { l.style.color = l.getAttribute('href') === `#${cur}` ? 'var(--red2)' : ''; });
+  });
+</script>
+</body>
+</html>
